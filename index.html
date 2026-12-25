@@ -354,7 +354,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 .btn--sm{ padding: 11px 18px; font-size: 13.5px; }
 
 /* ============================================================
-   6. HERO
+   6. HERO (with image slot)
    ============================================================ */
 .hero{
   position: relative;
@@ -386,6 +386,29 @@ ul{ list-style: none; margin: 0; padding: 0; }
   margin: 0 auto;
   text-align: center;
 }
+
+/* ---------- HERO IMAGE SLOT ---------- */
+.hero-image-slot{
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto 34px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+}
+.hero-image-slot img{
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.hero-image-slot img[data-missing="true"]{
+  display: none;
+}
+
 .eyebrow{
   display: inline-flex;
   align-items: center;
@@ -722,9 +745,6 @@ ul{ list-style: none; margin: 0; padding: 0; }
 /* ============================================================
    13. SERVICES PAGE (IN-PAGE VIEW) STYLES
    ============================================================ */
-.services-page-wrap{
-  background: var(--bg);
-}
 .service-hero{
   background: linear-gradient(135deg, var(--navy), #06152f);
   padding: clamp(64px, 8vw, 100px) clamp(16px, 4vw, 48px) clamp(56px, 7vw, 90px);
@@ -910,7 +930,159 @@ ul{ list-style: none; margin: 0; padding: 0; }
 }
 
 /* ============================================================
-   14. FOOTER
+   14. CAREERS PAGE (IN-PAGE VIEW) STYLES
+   ============================================================ */
+.careers-hero{
+  background:
+    radial-gradient(800px 380px at 12% -10%, rgba(201,162,39,.16), transparent 60%),
+    linear-gradient(135deg, var(--navy), #06152f);
+  padding: clamp(64px, 8vw, 100px) clamp(16px, 4vw, 48px) clamp(56px, 7vw, 84px);
+  text-align: center;
+  color: #fff;
+}
+.careers-hero .careers-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(201,162,39,.15);
+  border: 1px solid rgba(201,162,39,.32);
+  padding: 10px 22px;
+  border-radius: 999px;
+  margin-bottom: 26px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: .18em;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.careers-hero h1{
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  margin: 0 0 24px;
+  line-height: 1.15;
+  letter-spacing: -.01em;
+}
+.careers-hero p{
+  font-size: 1.05rem;
+  color: rgba(255,255,255,.86);
+  line-height: 1.85;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.positions-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.position-card{
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 30px 28px;
+  box-shadow: var(--shadow-sm);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  overflow: hidden;
+}
+.position-card::before{
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--navy), var(--gold));
+}
+.position-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(10,31,68,.12);
+  border-color: rgba(201,162,39,.35);
+}
+.position-card .position-num{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(201,162,39,.14);
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+.position-card h3{
+  margin: 0 0 14px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  color: var(--navy);
+  line-height: 1.3;
+}
+.position-card ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.position-card li{
+  position: relative;
+  padding-left: 24px;
+  font-size: 0.94rem;
+  line-height: 1.85;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.position-card li::before{
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.careers-apply{
+  background:
+    radial-gradient(500px 260px at 10% 10%, rgba(201,162,39,.18), transparent 60%),
+    radial-gradient(500px 260px at 90% 90%, rgba(201,162,39,.12), transparent 60%),
+    var(--navy);
+  border-radius: 24px;
+  padding: clamp(36px, 5vw, 60px) clamp(24px, 4vw, 56px);
+  color: #fff;
+  max-width: 1000px;
+  margin: clamp(40px, 5vw, 64px) auto 0;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+.careers-apply h2{
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  margin: 0 0 14px;
+  color: #fff;
+}
+.careers-apply p{
+  color: rgba(255,255,255,.84);
+  line-height: 1.8;
+  margin: 0 0 24px;
+  font-size: 1rem;
+}
+.careers-apply .apply-emails{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.careers-apply .apply-note{
+  font-size: 0.9rem;
+  color: rgba(255,255,255,.72);
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 18px auto 0;
+}
+
+/* ============================================================
+   15. FOOTER
    ============================================================ */
 .site-footer{
   border-top: 1px solid var(--line);
@@ -933,7 +1105,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 .footer-links a:hover{ color: var(--gold); }
 
 /* ============================================================
-   15. RESPONSIVE TWEAKS
+   16. RESPONSIVE TWEAKS
    ============================================================ */
 @media (max-width: 560px){
   :root{ --header-h: 80px; }
@@ -941,6 +1113,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
   .hero h1{ letter-spacing: 0; }
   .service-card{ padding: 28px 24px; }
   .sector-quote{ padding: 28px 24px; }
+  .position-card{ padding: 26px 22px; }
 }
 @media (max-width: 420px){
   .logo--mlcp .logo-img { height: 36px; }
@@ -1011,13 +1184,13 @@ ul{ list-style: none; margin: 0; padding: 0; }
       <li><a href="#" data-page="ml-partners">Services</a></li>
       <li><a href="#deals" data-page="home">Our Deals</a></li>
       <li><a href="#positioning" data-page="home">Our Positioning</a></li>
-      <li><a href="#">Insights</a></li>
+      <li><a href="#" data-page="careers">Careers</a></li>
       <li><a href="#">Contact</a></li>
     </ul>
   </nav>
 
   <div class="drawer-foot">
-    <a class="btn btn--gold btn--sm" href="#" data-page="ml-partners">Explore Services</a>
+    <a class="btn btn--gold btn--sm" href="#" data-page="careers">We Are Hiring — Join Us</a>
   </div>
 </aside>
 
@@ -1062,6 +1235,12 @@ ul{ list-style: none; margin: 0; padding: 0; }
     <!-- HERO -->
     <section class="hero">
       <div class="hero-inner">
+
+        <!-- HERO IMAGE SLOT -->
+        <div class="hero-image-slot">
+          <img src="d25606d4-9b2a-41a2-b1be-7b0580d3ba93.png" alt="M. Lewis Capital Partners" onerror="this.setAttribute('data-missing','true')">
+        </div>
+
         <p class="eyebrow"><span class="dot"></span>Investment &amp; Advisory Firm</p>
         <h1>Becoming A “Partner”</h1>
         <p class="tagline">We advise on the growth equity financing/investing</p>
@@ -1384,6 +1563,117 @@ ul{ list-style: none; margin: 0; padding: 0; }
   </div>
   <!-- END SERVICES PAGE -->
 
+
+  <!-- =========================================================
+       PAGE 3: CAREERS (IN-PAGE SPA VIEW)
+       ========================================================= -->
+  <div id="ml-capital-careers-page" class="page">
+
+    <!-- CAREERS HERO -->
+    <div class="careers-hero">
+      <div class="careers-badge">📢 We Are Hiring</div>
+      <h1>Join M. Lewis Capital Partners</h1>
+      <p>
+        M. Lewis Capital Partners is building a lean, senior-heavy team of investment banking, private
+        capital, and growth equity professionals — supported by disciplined investor coverage, and
+        compliance functions — designed to deliver boutique-level execution across capital raising and
+        growth equity transactions in Zambia and beyond.
+      </p>
+    </div>
+
+    <!-- POSITIONS -->
+    <section class="section">
+      <div class="section-head section-head--center">
+        <p class="section-kicker">Open Positions</p>
+        <h2>We are inviting applications for:</h2>
+        <p>Six roles across our private capital, growth equity, execution, investor coverage, and operations functions.</p>
+      </div>
+
+      <div class="positions-grid">
+
+        <article class="position-card">
+          <div class="position-num">1</div>
+          <h3>Partner, Private Capital Raising</h3>
+          <ul>
+            <li>Builds and maintains the investor &amp; private lender network (growth equity funds, private credit, family offices, DFIs, HNIs)</li>
+            <li>Advises clients on capital structure, raise size, timing, and investor targeting</li>
+            <li>Runs the bidding/outreach process and investor negotiations</li>
+          </ul>
+        </article>
+
+        <article class="position-card">
+          <div class="position-num">2</div>
+          <h3>Partner, Growth Equity &amp; M&amp;A</h3>
+          <ul>
+            <li>Leads sell-side, buy-side, and minority equity transactions</li>
+            <li>Structures deals, term sheets, negotiations, due diligence</li>
+            <li>Oversees transaction execution from mandate to close</li>
+          </ul>
+        </article>
+
+        <article class="position-card">
+          <div class="position-num">3</div>
+          <h3>Vice President, Investment Banking</h3>
+          <ul>
+            <li>Runs deal execution: financial models, valuation, CIM/equity story, data rooms</li>
+            <li>Coordinates diligence and transaction documentation</li>
+            <li>Manages Associates</li>
+          </ul>
+        </article>
+
+        <article class="position-card">
+          <div class="position-num">4</div>
+          <h3>Associate, Investment Banking / Growth Equity Deals</h3>
+          <ul>
+            <li>Builds models, comps, teasers, pitch books, investor lists</li>
+            <li>Manages process logistics, data room, follow-ups</li>
+            <li>Supports research and screening</li>
+          </ul>
+        </article>
+
+        <article class="position-card">
+          <div class="position-num">5</div>
+          <h3>Director, Investor Coverage</h3>
+          <ul>
+            <li>Day-to-day ownership of investor relationships and pipeline</li>
+            <li>Tracks mandates, investor mandates, ticket sizes, sector preferences</li>
+            <li>Coordinates investor meetings and follow-ups</li>
+          </ul>
+        </article>
+
+        <article class="position-card">
+          <div class="position-num">6</div>
+          <h3>Operations &amp; Compliance Manager</h3>
+          <ul>
+            <li>Regulatory/compliance (e.g., SEC Zambia, licensing)</li>
+            <li>Legal coordination, data protection, governance</li>
+            <li>Finance/admin and firm operations</li>
+          </ul>
+        </article>
+
+      </div>
+
+      <!-- APPLY / CONTACT -->
+      <div class="careers-apply">
+        <h2>Are you ready to join and grow with us?</h2>
+        <p>Interested candidates are invited to express their interest by email:</p>
+        <div class="apply-emails">
+          <a class="btn btn--gold" href="mailto:careers@mlewisgroup.com">📩 careers@mlewisgroup.com</a>
+          <a class="btn btn--ghost" href="mailto:mwaba@mlewisgroup.com">mwaba@mlewisgroup.com</a>
+        </div>
+        <p class="apply-note">
+          Or send an email to <strong>Mwaba Lewis</strong>, Founder &amp; Managing Partner,
+          M. Lewis Capital Partners — investment banker leading a Zambia-headquartered boutique
+          investment banking advisory &amp; private equity firm focused on private capital raising
+          and growth equity deals.
+        </p>
+      </div>
+
+    </section>
+
+  </div>
+  <!-- END CAREERS PAGE -->
+
 </main>
 
 <!-- FOOTER -->
@@ -1395,6 +1685,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
       <a href="#private-capital-raising" data-page="home">Private Capital Raising</a>
       <a href="#what-we-do" data-page="home">Growth Equity Advisory</a>
       <a href="#" data-page="ml-partners">Services</a>
+      <a href="#" data-page="careers">Careers</a>
       <a href="#positioning" data-page="home">Our Positioning</a>
       <a href="https://www.mlewisgroup.com" target="_blank" rel="noopener noreferrer">M. Lewis Group ↗</a>
     </nav>
@@ -1496,7 +1787,8 @@ ul{ list-style: none; margin: 0; padding: 0; }
   /* ---------- SPA PAGE SWITCHER ---------- */
   var pageMap = {
     'home':        document.getElementById('home-page'),
-    'ml-partners': document.getElementById('ml-capital-services-page')
+    'ml-partners': document.getElementById('ml-capital-services-page'),
+    'careers':     document.getElementById('ml-capital-careers-page')
   };
 
   function showPage(key, scrollTarget) {
@@ -1507,16 +1799,17 @@ ul{ list-style: none; margin: 0; padding: 0; }
       if (pageMap[k]) pageMap[k].classList.toggle('is-active', k === key);
     });
 
-    // Update document title + hash (optional, clean URLs)
     if (key === 'ml-partners') {
       document.title = 'Services | M. Lewis Capital Partners';
       if (history.replaceState) history.replaceState(null, '', '#services');
+    } else if (key === 'careers') {
+      document.title = 'Careers | M. Lewis Capital Partners';
+      if (history.replaceState) history.replaceState(null, '', '#careers');
     } else {
       document.title = 'M. Lewis Capital Partners | M. Lewis Group';
       if (history.replaceState) history.replaceState(null, '', '#home');
     }
 
-    // Scroll to top (or to anchor if supplied)
     if (scrollTarget) {
       var el = document.querySelector(scrollTarget);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1525,7 +1818,6 @@ ul{ list-style: none; margin: 0; padding: 0; }
     }
   }
 
-  // Delegate clicks on anything with [data-page]
   document.addEventListener('click', function (e) {
     var trigger = e.target.closest('[data-page]');
     if (!trigger) return;
@@ -1533,7 +1825,6 @@ ul{ list-style: none; margin: 0; padding: 0; }
     var pageKey = trigger.getAttribute('data-page');
     if (!pageMap[pageKey]) return;
 
-    // Internal anchor (e.g. #who-we-are on home page)
     var href = trigger.getAttribute('href');
     if (pageKey === 'home' && href && href.charAt(0) === '#' && href.length > 1) {
       e.preventDefault();
@@ -1547,15 +1838,15 @@ ul{ list-style: none; margin: 0; padding: 0; }
     showPage(pageKey);
   });
 
-  // Handle deep-link on load: #services or #ml-partners
   window.addEventListener('DOMContentLoaded', function () {
     var hash = (location.hash || '').toLowerCase();
     if (hash === '#services' || hash === '#ml-partners') {
       showPage('ml-partners');
+    } else if (hash === '#careers') {
+      showPage('careers');
     }
   });
 
-  /* ---------- YEAR ---------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
