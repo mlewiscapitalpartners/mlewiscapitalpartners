@@ -354,7 +354,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 .btn--sm{ padding: 11px 18px; font-size: 13.5px; }
 
 /* ============================================================
-   6. HERO (with image slot)
+   6. HERO
    ============================================================ */
 .hero{
   position: relative;
@@ -385,28 +385,6 @@ ul{ list-style: none; margin: 0; padding: 0; }
   max-width: 960px;
   margin: 0 auto;
   text-align: center;
-}
-
-/* ---------- HERO IMAGE SLOT ---------- */
-.hero-image-slot{
-  position: relative;
-  z-index: 1;
-  max-width: 900px;
-  margin: 0 auto 34px;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(0,0,0,.35);
-  border: 1px solid rgba(255,255,255,.10);
-  background: rgba(255,255,255,.04);
-}
-.hero-image-slot img{
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
-}
-.hero-image-slot img[data-missing="true"]{
-  display: none;
 }
 
 .eyebrow{
@@ -940,6 +918,29 @@ ul{ list-style: none; margin: 0; padding: 0; }
   text-align: center;
   color: #fff;
 }
+
+/* ---------- CAREERS HERO IMAGE SLOT ---------- */
+.careers-hero .hero-image-slot{
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto 34px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+}
+.careers-hero .hero-image-slot img{
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.careers-hero .hero-image-slot img[data-missing="true"]{
+  display: none;
+}
+
 .careers-hero .careers-badge{
   display: inline-flex;
   align-items: center;
@@ -1232,15 +1233,9 @@ ul{ list-style: none; margin: 0; padding: 0; }
        ========================================================= -->
   <div id="home-page" class="page is-active">
 
-    <!-- HERO -->
+    <!-- HERO (clean, no image) -->
     <section class="hero">
       <div class="hero-inner">
-
-        <!-- HERO IMAGE SLOT -->
-        <div class="hero-image-slot">
-          <img src="d25606d4-9b2a-41a2-b1be-7b0580d3ba93.png" alt="M. Lewis Capital Partners" onerror="this.setAttribute('data-missing','true')">
-        </div>
-
         <p class="eyebrow"><span class="dot"></span>Investment &amp; Advisory Firm</p>
         <h1>Becoming A “Partner”</h1>
         <p class="tagline">We advise on the growth equity financing/investing</p>
@@ -1569,8 +1564,14 @@ ul{ list-style: none; margin: 0; padding: 0; }
        ========================================================= -->
   <div id="ml-capital-careers-page" class="page">
 
-    <!-- CAREERS HERO -->
+    <!-- CAREERS HERO (with image slot) -->
     <div class="careers-hero">
+
+      <!-- CAREERS HERO IMAGE SLOT -->
+      <div class="hero-image-slot">
+        <img src="d25606d4-9b2a-41a2-b1be-7b0580d3ba93.png" alt="M. Lewis Capital Partners — Careers" onerror="this.setAttribute('data-missing','true')">
+      </div>
+
       <div class="careers-badge">📢 We Are Hiring</div>
       <h1>Join M. Lewis Capital Partners</h1>
       <p>
