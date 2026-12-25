@@ -116,7 +116,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 }
 
 .logo-img {
-  height: clamp(32px, 3.5vw, 48px);
+  height: clamp(34px, 3.8vw, 52px);
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -235,21 +235,20 @@ ul{ list-style: none; margin: 0; padding: 0; }
 }
 .drawer--mlg .drawer-head { color: var(--navy); }
 
-.drawer-brand{ display: flex; flex-direction: column; line-height: 1.1; }
-.drawer-brand-name{
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: .01em;
+/* Logo-only drawer brand */
+.drawer-brand{
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
 }
-.drawer-brand-sub{
-  margin-top: 6px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.72);
+.drawer-brand img{
+  height: clamp(34px, 4vw, 44px);
+  width: auto;
+  max-width: 190px;
+  object-fit: contain;
+  display: block;
 }
-.drawer--mlg .drawer-brand-sub { color: rgba(10, 31, 68, .7); }
+.drawer--mlcp .drawer-brand img{ max-width: 220px; }
 
 .drawer-close{
   flex: 0 0 auto;
@@ -713,10 +712,12 @@ ul{ list-style: none; margin: 0; padding: 0; }
 .brand-card--mlcp{ --card-accent: var(--navy); }
 .brand-card--mlg { --card-accent: var(--gold); }
 
-.brand-card .card-mark{
-  width: 46px; height: 46px;
-  margin-bottom: 18px;
-  color: var(--card-accent);
+.brand-card .card-logo{
+  height: clamp(42px, 4.2vw, 54px);
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  margin-bottom: 20px;
 }
 .brand-card h3{
   margin: 0 0 10px;
@@ -796,7 +797,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
       </button>
 
       <a class="logo logo--mlcp" href="index.html" aria-label="M. Lewis Capital Partners — go to home page">
-        <img src="mlcp-logo.png" alt="M. Lewis Capital Partners" class="logo-img">
+        <img src="133a5c37-ae33-4a98-acd4-b266f7f173d0.png" alt="M. Lewis Capital Partners" class="logo-img">
       </a>
     </div>
 
@@ -806,7 +807,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
     <!-- RIGHT SIDE : M. LEWIS GROUP -->
     <div class="header-side header-side--right">
       <a class="logo logo--mlg" href="https://www.mlewisgroup.com" target="_blank" rel="noopener noreferrer" aria-label="M. Lewis Group — opens mlewisgroup.com in a new tab">
-        <img src="Jun 28, 2026, 07_39_42 PM.png" alt="M. Lewis Group" class="logo-img">
+        <img src="33c58995-8a1d-4bb6-aa21-f4475fef2464.png" alt="M. Lewis Group" class="logo-img">
       </a>
 
       <button type="button" class="menu-btn" id="mlgMenuBtn" aria-label="Open M. Lewis Group menu" aria-haspopup="true" aria-expanded="false" aria-controls="mlgDrawer">
@@ -828,8 +829,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 <aside class="drawer drawer--left drawer--mlcp" id="mlcpDrawer" role="dialog" aria-modal="true" aria-labelledby="mlcpDrawerTitle" aria-hidden="true">
   <div class="drawer-head">
     <span class="drawer-brand" id="mlcpDrawerTitle">
-      <span class="drawer-brand-name">M. Lewis Capital Partners</span>
-      <span class="drawer-brand-sub">Capital Menu</span>
+      <img src="133a5c37-ae33-4a98-acd4-b266f7f173d0.png" alt="M. Lewis Capital Partners">
     </span>
     <button type="button" class="drawer-close" aria-label="Close M. Lewis Capital Partners menu">&times;</button>
   </div>
@@ -858,8 +858,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 <aside class="drawer drawer--right drawer--mlg" id="mlgDrawer" role="dialog" aria-modal="true" aria-labelledby="mlgDrawerTitle" aria-hidden="true">
   <div class="drawer-head">
     <span class="drawer-brand" id="mlgDrawerTitle">
-      <span class="drawer-brand-name">M. Lewis Group</span>
-      <span class="drawer-brand-sub">Group Menu</span>
+      <img src="33c58995-8a1d-4bb6-aa21-f4475fef2464.png" alt="M. Lewis Group">
     </span>
     <button type="button" class="drawer-close" aria-label="Close M. Lewis Group menu">&times;</button>
   </div>
@@ -1041,10 +1040,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
     <div class="card-grid">
       <!-- M. Lewis Capital Partners -->
       <article class="brand-card brand-card--mlcp">
-        <svg class="card-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <circle cx="24" cy="24" r="20.75" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".4"/>
-          <path d="M13 34V14.5L24 26l11-11.5V34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <img src="133a5c37-ae33-4a98-acd4-b266f7f173d0.png" alt="M. Lewis Capital Partners" class="card-logo">
         <h3>M. Lewis Capital Partners</h3>
         <p>A Zambia-headquartered, boutique investment banking advisory &amp; private equity firm focused on raising private capital and growth equity deals that help companies scale.</p>
         <div class="card-actions">
@@ -1054,10 +1050,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 
       <!-- M. Lewis Group -->
       <article class="brand-card brand-card--mlg">
-        <svg class="card-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <rect x="1.75" y="1.75" width="44.5" height="44.5" rx="11" fill="none" stroke="currentColor" stroke-width="2.5"/>
-          <path d="M13 34V14.5L24 26l11-11.5V34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <img src="33c58995-8a1d-4bb6-aa21-f4475fef2464.png" alt="M. Lewis Group" class="card-logo">
         <h3>M. Lewis Group</h3>
         <p>The diversified parent group providing governance, operational strength, and long-term vision, supporting M. Lewis Capital Partners’ mandate across the continent.</p>
         <div class="card-actions">
