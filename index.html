@@ -671,7 +671,179 @@ ul{ list-style: none; margin: 0; padding: 0; }
 }
 
 /* ============================================================
-   11. BRAND CARDS
+   11. SERVICES PAGE (IN-PAGE) — SECTION STYLES
+   ============================================================ */
+.services-page{
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.services-page .section{
+  padding-top: clamp(48px, 6vw, 84px);
+  padding-bottom: clamp(48px, 6vw, 84px);
+}
+
+/* Service cards grid */
+.services-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: clamp(18px, 2.4vw, 28px);
+  max-width: 1100px;
+  margin: 0 auto clamp(48px, 6vw, 70px);
+}
+.service-card{
+  background: #fff;
+  border-radius: 24px;
+  padding: 38px 34px;
+  box-shadow: 0 8px 30px rgba(10,31,68,0.06);
+  border-top: 5px solid var(--gold);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.service-card:hover{
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(10,31,68,0.10);
+}
+.service-card .service-icon{
+  font-size: 2.2rem;
+  margin-bottom: 18px;
+  line-height: 1;
+}
+.service-card h3{
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--navy);
+  margin: 0 0 14px;
+}
+.service-card p{
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 0.95rem;
+  margin: 0 0 20px;
+}
+.service-card ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.service-card li{
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.9;
+  padding-left: 22px;
+  position: relative;
+}
+.service-card li::before{
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Who we serve list */
+.serve-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  max-width: 1100px;
+  margin: 0 auto clamp(48px, 6vw, 70px);
+}
+.serve-item{
+  background: var(--cream);
+  border-radius: 16px;
+  padding: 24px 26px;
+  border-left: 4px solid var(--gold);
+}
+.serve-item p{
+  color: var(--navy);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Sector focus grid */
+.sector-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.sector-card{
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px 26px;
+  box-shadow: 0 5px 20px rgba(10,31,68,0.04);
+  border-top: 4px solid var(--gold);
+  text-align: center;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.sector-card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(10,31,68,0.08);
+}
+.sector-card .sector-icon{
+  font-size: 2rem;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+.sector-card h4{
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--navy);
+  margin: 0 0 8px;
+}
+.sector-card p{
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Sector closing quote */
+.sector-quote{
+  background: linear-gradient(135deg, var(--navy), #06152f);
+  border-radius: 20px;
+  padding: 36px 40px;
+  margin: clamp(32px, 4vw, 45px) auto 0;
+  max-width: 1100px;
+  text-align: center;
+}
+.sector-quote p{
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  line-height: 1.75;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Services CTA */
+.services-cta{
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+.services-cta h2{
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.6rem, 3.5vw, 2rem);
+  color: var(--navy);
+  margin: 0 0 20px;
+}
+.services-cta p{
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin: 0 0 35px;
+}
+.services-cta .cta-actions{
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ============================================================
+   12. BRAND CARDS
    ============================================================ */
 .brands{ background: var(--cream); border-top: 1px solid var(--line); }
 .brands .section-head{ margin-left: auto; margin-right: auto; text-align: center; }
@@ -736,7 +908,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
 .card-actions{ display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ============================================================
-   12. FOOTER
+   13. FOOTER
    ============================================================ */
 .site-footer{
   border-top: 1px solid var(--line);
@@ -759,12 +931,14 @@ ul{ list-style: none; margin: 0; padding: 0; }
 .footer-links a:hover{ color: var(--gold); }
 
 /* ============================================================
-   13. RESPONSIVE TWEAKS
+   14. RESPONSIVE TWEAKS
    ============================================================ */
 @media (max-width: 560px){
   :root{ --header-h: 80px; }
   .header-side{ gap: 8px; }
   .hero h1{ letter-spacing: 0; }
+  .service-card{ padding: 28px 24px; }
+  .sector-quote{ padding: 28px 24px; }
 }
 @media (max-width: 420px){
   .logo--mlcp .logo-img { height: 36px; }
@@ -840,6 +1014,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
       <li><a href="#who-we-are">Who We Are</a></li>
       <li><a href="#private-capital-raising">Private Capital Raising</a></li>
       <li><a href="#what-we-do">Growth Equity Advisory</a></li>
+      <li><a href="#services">Services</a></li>
       <li><a href="#deals">Our Deals</a></li>
       <li><a href="#positioning">Our Positioning</a></li>
       <li><a href="#">Insights</a></li>
@@ -848,7 +1023,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
   </nav>
 
   <div class="drawer-foot">
-    <a class="btn btn--gold btn--sm" href="#">Partner with Us</a>
+    <a class="btn btn--gold btn--sm" href="#services">Explore Our Services</a>
   </div>
 </aside>
 
@@ -899,7 +1074,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
       </p>
       <div class="hero-actions">
         <a class="btn btn--gold" href="#private-capital-raising">Private Capital Raising</a>
-        <a class="btn btn--ghost" href="#what-we-do">Growth Equity Advisory</a>
+        <a class="btn btn--ghost" href="#services">Explore Services</a>
       </div>
     </div>
   </section>
@@ -984,6 +1159,149 @@ ul{ list-style: none; margin: 0; padding: 0; }
     </div>
   </section>
 
+  <!-- =========================================================
+       SERVICES (IN-PAGE — CONVERTED FROM SEPARATE PAGE)
+       ========================================================= -->
+  <div class="services-page" id="services">
+    <!-- Services Overview -->
+    <section class="section">
+      <div class="section-head section-head--center">
+        <p class="section-kicker">What We Do</p>
+        <h2>Advisory Services Built Around Your Growth</h2>
+        <p>
+          We provide boutique investment banking and corporate finance solutions to established growth
+          and mid-market companies, while building trusted relationships with growth equity investors,
+          family offices and institutions.
+        </p>
+      </div>
+
+      <!-- Service Cards -->
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div class="service-icon">🏦</div>
+          <h3>Investment Banking Advisory</h3>
+          <p>Transaction-oriented advisory for companies and shareholders navigating capital raises, acquisitions, disposals and strategic transactions.</p>
+          <ul>
+            <li>Mergers &amp; acquisitions</li>
+            <li>Capital raising</li>
+            <li>Restructuring &amp; recapitalisation</li>
+            <li>Strategic transactions</li>
+          </ul>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <h3>Corporate Financial Advisory</h3>
+          <p>Financial insight and analysis that helps businesses strengthen their balance sheets, structure capital and make informed decisions.</p>
+          <ul>
+            <li>Financial modelling &amp; valuation</li>
+            <li>Capital structuring</li>
+            <li>Transaction preparation</li>
+            <li>Strategic finance</li>
+          </ul>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div class="service-icon">💰</div>
+          <h3>Growth Equity &amp; Family Office Advisory</h3>
+          <p>Connecting growth companies with the right capital partners — growth equity investors, family offices and institutions — through trusted relationships.</p>
+          <ul>
+            <li>Growth equity advisory</li>
+            <li>Family office relationships</li>
+            <li>Investor introductions</li>
+            <li>Capital readiness support</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Who We Serve -->
+      <div class="section-head section-head--center" style="margin-bottom: 34px;">
+        <p class="section-kicker">Who We Serve</p>
+        <h2>Clients &amp; Capital Partners</h2>
+        <p>We work with a diverse range of clients and capital providers across the growth and mid-market spectrum.</p>
+      </div>
+
+      <div class="serve-grid">
+        <div class="serve-item"><p>Established growth companies</p></div>
+        <div class="serve-item"><p>Mid-market companies</p></div>
+        <div class="serve-item"><p>Entrepreneurs and shareholders</p></div>
+        <div class="serve-item"><p>Private-equity investors</p></div>
+        <div class="serve-item"><p>Family offices</p></div>
+        <div class="serve-item"><p>Institutional investors</p></div>
+        <div class="serve-item"><p>Other relevant capital providers</p></div>
+      </div>
+
+      <!-- Sector Focus -->
+      <div class="section-head section-head--center" style="margin-bottom: 40px;">
+        <p class="section-kicker">Sector Focus</p>
+        <h2>Where We Focus</h2>
+        <p>We focus on businesses positioned at critical points in Africa’s value chains — where strategic capital, operating expertise and connectivity can unlock growth.</p>
+      </div>
+
+      <div class="sector-grid">
+        <div class="sector-card">
+          <div class="sector-icon">⚡</div>
+          <h4>Energy</h4>
+          <p>Power generation, distribution and energy access across the value chain.</p>
+        </div>
+        <div class="sector-card">
+          <div class="sector-icon">🌾</div>
+          <h4>Food &amp; Agriculture</h4>
+          <p>Production, processing and distribution of food and agricultural products.</p>
+        </div>
+        <div class="sector-card">
+          <div class="sector-icon">🚚</div>
+          <h4>Logistics</h4>
+          <p>Transport, warehousing and supply-chain infrastructure that connects markets.</p>
+        </div>
+        <div class="sector-card">
+          <div class="sector-icon">💻</div>
+          <h4>Technology</h4>
+          <p>Digital platforms, software and technology-enabled business models.</p>
+        </div>
+        <div class="sector-card">
+          <div class="sector-icon">🏦</div>
+          <h4>Finance</h4>
+          <p>Financial services, inclusion and innovative capital structures.</p>
+        </div>
+        <div class="sector-card">
+          <div class="sector-icon">🏭</div>
+          <h4>Manufacturing</h4>
+          <p>Local production, value addition and industrial capacity.</p>
+        </div>
+        <div class="sector-card">
+          <div class="sector-icon">📦</div>
+          <h4>Distribution</h4>
+          <p>Wholesale, retail and last-mile distribution networks.</p>
+        </div>
+      </div>
+
+      <!-- Sector closing quote -->
+      <div class="sector-quote">
+        <p>
+          “We invest where strategic capital, operating expertise and connectivity can strengthen these
+          businesses, unlock their growth potential and connect them to the broader ecosystems around them.”
+        </p>
+      </div>
+    </section>
+
+    <!-- Services CTA -->
+    <section class="section" style="padding-top: 0;">
+      <div class="services-cta">
+        <h2>Ready to Discuss Your Next Transaction?</h2>
+        <p>Whether you are raising capital, considering an acquisition, or preparing for your next stage of growth, our team is ready to help.</p>
+        <div class="cta-actions">
+          <a href="#contact" class="btn btn--primary">Contact Our Team →</a>
+          <a href="https://mlewiscapitalpartners.github.io/mlewiscapitalpartners/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Visit M. Lewis Capital Partners →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- END SERVICES -->
+
   <!-- OUR DEALS / FOCUS -->
   <section class="section section--tight" id="deals">
     <div class="section-head">
@@ -1045,6 +1363,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
         <p>A Zambia-headquartered, boutique investment banking advisory &amp; private equity firm focused on raising private capital and growth equity deals that help companies scale.</p>
         <div class="card-actions">
           <button type="button" class="btn btn--primary btn--sm" data-open-menu="mlcp">View activities</button>
+          <a class="btn btn--ghost btn--sm" href="#services">Services</a>
         </div>
       </article>
 
@@ -1072,6 +1391,7 @@ ul{ list-style: none; margin: 0; padding: 0; }
       <a href="index.html">Home</a>
       <a href="#private-capital-raising">Private Capital Raising</a>
       <a href="#what-we-do">Growth Equity Advisory</a>
+      <a href="#services">Services</a>
       <a href="#positioning">Our Positioning</a>
       <a href="https://www.mlewisgroup.com" target="_blank" rel="noopener noreferrer">M. Lewis Group ↗</a>
     </nav>
